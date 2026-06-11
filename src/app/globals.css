@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-bungee: var(--font-bungee);
+  --font-bungee-inline: var(--font-bungee-inline);
+  --font-barlow: var(--font-barlow);
+
+  --color-brand: #FFC107;
+  --color-brand-hover: #E6AC00;
+  --color-brand-active: #CC9900;
+  --color-brand-light: #FFD54F;
+  --color-brand-pale: #FFF8E1;
+
+  --color-black: #0D0D0D;
+  --color-gray-900: #212121;
+  --color-gray-700: #424242;
+  --color-gray-600: #757575;
+  --color-gray-300: #E0E0E0;
+  --color-gray-100: #F5F5F5;
+
+  --shadow-retro-sm: 2px 2px 0px #0D0D0D;
+  --shadow-retro-md: 4px 4px 0px #0D0D0D;
+  --shadow-retro-lg: 6px 6px 0px #0D0D0D;
+  --shadow-retro-xl: 8px 8px 0px #0D0D0D;
+
+  --radius-retro: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-black;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bungee leading-tight tracking-tight;
+  }
+
+  button {
+    @apply cursor-pointer transition-all duration-150;
+  }
+}
+
+@layer utilities {
+  .tps-shadow-hover {
+    @apply translate-x-[2px] translate-y-[2px] shadow-retro-sm;
+  }
+  
+  .tps-shadow-active {
+    @apply translate-x-[4px] translate-y-[4px] shadow-none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+}
