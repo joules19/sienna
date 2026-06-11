@@ -1,7 +1,6 @@
 "use client";
 
 import React, { Suspense } from 'react';
-import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Lock, Loader2, Eye, EyeOff } from 'lucide-react';
 
@@ -85,20 +84,19 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex flex-col items-center mb-10">
-          <Image
-            src="/assets/logo.png"
-            alt="SIENNA"
-            width={180}
-            height={26}
-            className="h-7 w-auto brightness-0 invert mb-4"
-          />
-          <p className="font-bungee text-[10px] text-brand/60 tracking-widest uppercase">
+          <span
+            className="font-bungee-inline text-white leading-none mb-4"
+            style={{ fontSize: '2.2rem', letterSpacing: '-0.01em' }}
+          >
+            SIENNA
+          </span>
+          <p className="font-bungee text-[10px] text-white/50 tracking-widest uppercase">
             Admin Access
           </p>
         </div>
 
         {/* Card */}
-        <div className="bg-white border-2 border-brand shadow-[8px_8px_0px_#FFC107]">
+        <div className="bg-white border-2 border-brand shadow-[8px_8px_0px_#]">
           <div className="p-8">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-10 h-10 bg-brand flex items-center justify-center">
@@ -116,9 +114,9 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        <p className="mt-6 text-center font-barlow text-xs text-white/30">
+        {/* <p className="mt-6 text-center font-barlow text-xs text-white/30">
           Set ADMIN_PASSWORD and ADMIN_SECRET in your .env.local
-        </p>
+        </p> */}
       </div>
     </div>
   );
