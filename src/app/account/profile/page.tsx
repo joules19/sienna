@@ -13,7 +13,7 @@ export default async function ProfilePage() {
 
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 py-10">
-      <h1 className="font-bungee text-2xl sm:text-3xl text-[#1A2B5E] uppercase mb-8">
+      <h1 className="font-bungee text-2xl sm:text-3xl text-[#8C5E3C] uppercase mb-8">
         My Profile
       </h1>
       <ProfileForm

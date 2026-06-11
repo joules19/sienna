@@ -18,7 +18,7 @@ export default async function AdminProductsPage() {
     <div className="p-5 sm:p-8 flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="font-bungee text-2xl sm:text-3xl text-[#1A2B5E] uppercase">Products</h1>
+          <h1 className="font-bungee text-2xl sm:text-3xl text-black uppercase">Products</h1>
           <p className="font-barlow text-sm text-gray-500 mt-1">{products.length} products in catalogue</p>
         </div>
         <Link

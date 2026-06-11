@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { Filter, SortAsc, X } from 'lucide-react';
+import { Filter, SortAsc, ChevronDown, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { CategoryMeta } from '@/lib/types';
 
@@ -14,7 +14,7 @@ export function SearchAndFilters({ meta }: SearchAndFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  
+
   const currentSub = searchParams.get('sub') || meta.subs[0];
   const currentSort = searchParams.get('sort') || 'featured';
 
@@ -29,13 +29,13 @@ export function SearchAndFilters({ meta }: SearchAndFiltersProps) {
   };
 
   return (
-    <div className="sticky top-[78px] md:top-[148px] z-40 bg-white border-b border-gray-100 px-4 md:px-6 py-3 md:py-4 shadow-sm">
+    <div className="sticky top-[78px] md:top-[148px] z-40 bg-cream border-b border-gray-200 px-4 md:px-6 py-3 md:py-4 shadow-sm">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-6">
         {/* Sub-categories */}
         <div className="flex items-center gap-6 overflow-x-auto no-scrollbar pb-2 md:pb-0">
           {meta.subs.map((sub) => (
-            <button 
-              key={sub} 
+            <button
+              key={sub}
               onClick={() => updateFilters('sub', sub)}
               className={cn(
                 "font-barlow text-xs font-bold uppercase tracking-widest whitespace-nowrap transition-all border-b-2 py-1",
@@ -46,14 +46,14 @@ export function SearchAndFilters({ meta }: SearchAndFiltersProps) {
             </button>
           ))}
         </div>
-        
+
         {/* Actions */}
         <div className="flex items-center gap-4">
-          <div className="relative group">
-            <select 
+          <div className="relative">
+            <select
               value={currentSort}
               onChange={(e) => updateFilters('sort', e.target.value)}
-              className="appearance-none bg-white border border-gray-200 px-10 py-2.5 font-barlow text-[11px] font-extrabold uppercase tracking-widest hover:border-black transition-all outline-none cursor-pointer pr-12"
+              className="appearance-none bg-cream border border-gray-200 px-10 py-2.5 font-barlow text-[11px] font-extrabold uppercase tracking-widest hover:border-black transition-all outline-none cursor-pointer pr-12"
             >
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High</option>
@@ -66,7 +66,7 @@ export function SearchAndFilters({ meta }: SearchAndFiltersProps) {
 
           <button className="flex items-center gap-2 font-barlow text-[11px] font-extrabold uppercase tracking-widest border border-gray-200 px-6 py-2.5 hover:border-black transition-all">
             <Filter size={14} />
-            Filters
+            Filter
           </button>
         </div>
       </div>
@@ -75,22 +75,22 @@ export function SearchAndFilters({ meta }: SearchAndFiltersProps) {
       {searchParams.toString() && (
         <div className="max-w-7xl mx-auto mt-4 flex items-center gap-2 flex-wrap">
           {Array.from(searchParams.entries()).map(([key, value]) => (
-            <button 
+            <button
               key={`${key}-${value}`}
               onClick={() => {
                 const p = new URLSearchParams(searchParams.toString());
                 p.delete(key);
                 router.push(`${pathname}?${p.toString()}`);
               }}
-              className="bg-gray-100 px-3 py-1.5 flex items-center gap-2 font-barlow text-[10px] font-bold text-gray-600 uppercase hover:bg-gray-200 transition-colors"
+              className="bg-blush px-3 py-1.5 flex items-center gap-2 font-barlow text-[10px] font-bold text-gray-700 uppercase hover:bg-brand hover:text-cream transition-colors"
             >
               {key}: {value}
               <X size={12} />
             </button>
           ))}
-          <button 
+          <button
             onClick={() => router.push(pathname)}
-            className="font-barlow text-[10px] font-bold text-red-500 uppercase hover:underline ml-2"
+            className="font-barlow text-[10px] font-bold text-brand uppercase hover:underline ml-2"
           >
             Clear All
           </button>
@@ -99,5 +99,3 @@ export function SearchAndFilters({ meta }: SearchAndFiltersProps) {
     </div>
   );
 }
-
-import { ChevronDown } from 'lucide-react';

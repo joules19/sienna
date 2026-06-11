@@ -93,7 +93,7 @@ export function ColourManager({ productId, initialColors, disabled }: ColourMana
                 <p className="font-barlow text-sm font-bold text-black truncate">{cv.color_name}</p>
                 <p className={cn(
                   "font-bungee text-[10px]",
-                  cv.price_modifier === 0 ? "text-gray-400" : cv.price_modifier < 0 ? "text-green-600" : "text-[#1A2B5E]"
+                  cv.price_modifier === 0 ? "text-gray-400" : cv.price_modifier < 0 ? "text-green-600" : "text-[#8C5E3C]"
                 )}>
                   {cv.price_modifier === 0 ? 'No price change' : `${cv.price_modifier > 0 ? '+' : ''}£${cv.price_modifier.toFixed(2)}`}
                 </p>
@@ -117,7 +117,7 @@ export function ColourManager({ productId, initialColors, disabled }: ColourMana
 
       {!disabled && (
         <form onSubmit={handleAdd} className="border-2 border-dashed border-gray-200 p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <h3 className="font-bungee text-sm text-[#1A2B5E] uppercase sm:col-span-2">Add Colour Variant</h3>
+          <h3 className="font-bungee text-sm text-[#8C5E3C] uppercase sm:col-span-2">Add Colour Variant</h3>
 
           <div className="flex flex-col gap-1.5">
             <label className="font-barlow text-[11px] font-bold uppercase tracking-widest text-gray-400">
@@ -189,7 +189,7 @@ export function ColourManager({ productId, initialColors, disabled }: ColourMana
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="bg-[#1A2B5E] text-white font-bungee text-xs px-6 py-3 shadow-retro-sm hover:bg-[#142040] transition-all flex items-center gap-2"
+              className="bg-[#8C5E3C] text-white font-bungee text-xs px-6 py-3 shadow-retro-sm hover:bg-[#7A4F30] transition-all flex items-center gap-2"
             >
               <Plus size={14} /> ADD COLOUR
             </button>

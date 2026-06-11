@@ -1,26 +1,24 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Send, MessageCircle, Link as LinkIcon, Camera } from 'lucide-react';
 
 const shopLinks = [
-  { label: 'Mobile Phones', href: '/collections/phones' },
-  { label: 'Apple MacBooks', href: '/collections/macbooks' },
-  { label: 'Windows Laptops', href: '/collections/laptops' },
-  { label: 'Desktop PCs', href: '/collections/desktops' },
+  { label: 'Dresses', href: '/collections/dresses' },
+  { label: 'Tops & Knitwear', href: '/collections/tops' },
+  { label: 'Bottoms', href: '/collections/bottoms' },
+  { label: 'Bags', href: '/collections/bags' },
   { label: 'Accessories', href: '/collections/accessories' },
 ];
 
 const serviceLinks = [
-  // { label: 'Phone Repairs', href: '/repairs' },
-  { label: 'Sell Your Phone', href: '/sell' },
-  { label: 'Trade In', href: '/sell' },
-  { label: 'Business Enquiries', href: '/' },
+  { label: 'Gift Cards', href: '/' },
+  { label: 'Size Guide', href: '/' },
+  { label: 'Alteration Services', href: '/' },
 ];
 
 const helpLinks = [
   { label: 'Orders & Shipping', href: '/' },
   { label: 'Returns Policy', href: '/' },
-  { label: 'Warranty Info', href: '/' },
+  { label: 'Care Instructions', href: '/' },
   { label: 'Contact Us', href: '/' },
   { label: 'FAQ', href: '/' },
 ];
@@ -43,9 +41,9 @@ export function Footer() {
       <div className="border-b border-gray-800/60">
         <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
-            <h3 className="font-bungee text-xl text-white mb-1">GET EXCLUSIVE DEALS</h3>
+            <h3 className="font-bungee text-xl text-white mb-1">NEW IN EVERY WEEK</h3>
             <p className="font-barlow text-sm text-gray-500">
-              Be first to hear about flash sales, new arrivals and tech tips.
+              Get first access to new collections, exclusive pieces and insider style tips.
             </p>
           </div>
           <form
@@ -73,17 +71,10 @@ export function Footer() {
           {/* Brand column */}
           <div className="flex flex-col gap-5">
             <Link href="/" className="inline-block">
-              <Image
-                src="/assets/logo.png"
-                alt="The Phone Shop"
-                width={160}
-                height={24}
-                className="brightness-0 invert object-contain"
-                style={{ height: '24px', width: 'auto' }}
-              />
+              <span className="font-bungee-inline text-3xl text-brand tracking-wide">SIENNA</span>
             </Link>
             <p className="font-barlow text-sm text-gray-500 leading-relaxed max-w-xs">
-              Your trusted source for quality new and pre-owned tech. Buy, sell and repair with complete confidence. 12-month warranty on everything.
+              Curated collections of timeless, beautifully crafted pieces for the modern woman. Every item is designed to be loved and worn for years.
             </p>
 
             {/* Social links */}
@@ -102,7 +93,7 @@ export function Footer() {
 
             {/* Trust badges */}
             <div className="flex flex-col gap-1.5 mt-1">
-              {['✓ Registered in England', '✓ SSL Secured Checkout', '✓ GDPR Compliant'].map(t => (
+              {['✓ Ethically Sourced', '✓ SSL Secured Checkout', '✓ GDPR Compliant'].map(t => (
                 <span key={t} className="font-barlow text-[11px] text-gray-600 font-medium">{t}</span>
               ))}
             </div>
@@ -154,7 +145,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-5">
           <p className="font-barlow text-xs text-gray-600">
-            © {year} The Phone Shop. All rights reserved. Registered in England.
+            © {year} SIENNA. All rights reserved. Registered in England.
           </p>
 
           {/* Payment methods */}

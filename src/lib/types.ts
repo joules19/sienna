@@ -1,8 +1,6 @@
-export type Category = 'phones' | 'macbooks' | 'laptops' | 'desktops' | 'accessories';
-export type Condition = 'Excellent' | 'Good' | 'Fair' | 'New';
+export type Category = 'dresses' | 'tops' | 'bottoms' | 'bags' | 'accessories';
+export type ProductLabel = 'New In' | 'Bestseller' | 'Sale' | 'Limited';
 export type OrderStatus = 'pending' | 'confirmed' | 'dispatched' | 'delivered' | 'cancelled';
-export type RepairStatus = 'pending' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled';
-export type SellInquiryStatus = 'pending' | 'accepted' | 'rejected' | 'completed';
 
 export interface ProductImage {
   id: string;
@@ -10,7 +8,7 @@ export interface ProductImage {
   url: string;
   alt: string;
   sortOrder: number;
-  priceModifier: number; // added to base price when this image is selected; 0 = no change
+  priceModifier: number;
   isPrimary: boolean;
 }
 
@@ -19,8 +17,16 @@ export interface ColorVariant {
   productId: number;
   colorHex: string;
   colorName: string;
-  priceModifier: number; // added to base price when this color is selected; 0 = no change
+  priceModifier: number;
   inStock: boolean;
+}
+
+export interface SizeVariant {
+  id: string;
+  productId: number;
+  size: string;
+  inStock: boolean;
+  stockQty: number;
 }
 
 export interface Product {
@@ -28,25 +34,31 @@ export interface Product {
   category: Category;
   brand: string;
   model: string;
-  specs: string;
-  condition: Condition;
-  price: number; // base price
+  specs: string;           // material · care · fit details
+  label: ProductLabel;     // badge: New In / Bestseller / Sale / Limited
+  price: number;
   oldPrice: number | null;
-  colors: string[]; // hex codes kept for backward compat / ProductCard usage
+  colors: string[];        // hex codes for color swatches
+  sizes: string[];         // available sizes e.g. ['XS','S','M','L','XL'] or ['6','8','10','12','14','16']
   inStock: boolean;
   rating: number;
   reviews: number;
   description?: string;
+  material?: string;
+  fit?: string;
+  collection?: string;
   images?: ProductImage[];
   colorVariants?: ColorVariant[];
+  sizeVariants?: SizeVariant[];
 }
 
 export interface CartItem extends Product {
   quantity: number;
-  cartId: string; // composite key: `${productId}-${colorHex}-${imageId}`
-  unitPrice: number; // base price + active modifiers
+  cartId: string;          // `${productId}-${colorHex}-${size}`
+  unitPrice: number;
   selectedColorHex?: string;
   selectedColorName?: string;
+  selectedSize?: string;
   selectedImageId?: string;
   selectedImageUrl?: string;
 }
@@ -73,32 +85,8 @@ export interface OrderItem {
   quantity: number;
   priceAtPurchase: number;
   selectedColor?: string;
+  selectedSize?: string;
   selectedImageId?: string;
-}
-
-export interface RepairBooking {
-  id?: string;
-  serviceName: string;
-  customerName: string;
-  customerEmail: string;
-  customerPhone: string;
-  deviceDescription: string;
-  preferredDate: string;
-  status?: RepairStatus;
-  createdAt?: string;
-}
-
-export interface SellInquiry {
-  id?: string;
-  brand: string;
-  model: string;
-  condition: string;
-  quotedPrice: number;
-  customerName?: string;
-  customerEmail?: string;
-  customerPhone?: string;
-  status?: SellInquiryStatus;
-  createdAt?: string;
 }
 
 export interface Review {
@@ -155,4 +143,14 @@ export interface CategoryMeta {
 export interface Brand {
   name: string;
   icon: string;
+}
+
+export interface Collection {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  bannerUrl?: string;
+  season?: string;
+  isActive: boolean;
 }

@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: SearchPageProps): Promi
   const resolvedSearchParams = await searchParams;
   const query = resolvedSearchParams.q as string;
   return {
-    title: query ? `Search results for "${query}" | The Phone Shop` : 'Search | The Phone Shop',
+    title: query ? `Search results for "${query}" | SIENNA` : 'Search | SIENNA',
   };
 }
 
@@ -27,7 +27,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="relative bg-[#1A2B5E] py-12 sm:py-14 border-b-[3px] border-brand px-4 sm:px-6 overflow-hidden">
+      <div className="relative bg-[#8C5E3C] py-12 sm:py-14 border-b-[3px] border-brand px-4 sm:px-6 overflow-hidden">
         {/* Grid overlay — matches collections hero */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,193,7,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,193,7,0.04)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
         {/* Ambient glow */}

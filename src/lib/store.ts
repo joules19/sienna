@@ -5,6 +5,7 @@ import { Product, CartItem } from './types';
 interface AddItemOptions {
   colorHex?: string;
   colorName?: string;
+  selectedSize?: string;
   imageId?: string;
   imageUrl?: string;
   unitPrice?: number;
@@ -22,8 +23,8 @@ interface CartState {
   totalPrice: () => number;
 }
 
-function makeCartId(productId: number, colorHex?: string, imageId?: string) {
-  return `${productId}-${colorHex ?? 'default'}-${imageId ?? 'default'}`;
+function makeCartId(productId: number, colorHex?: string, size?: string) {
+  return `${productId}-${colorHex ?? 'default'}-${size ?? 'default'}`;
 }
 
 export const useCart = create<CartState>()(
@@ -33,8 +34,8 @@ export const useCart = create<CartState>()(
       isOpen: false,
 
       addItem: (product, options = {}) => {
-        const { colorHex, colorName, imageId, imageUrl, unitPrice } = options;
-        const cartId = makeCartId(product.id, colorHex, imageId);
+        const { colorHex, colorName, selectedSize, imageId, imageUrl, unitPrice } = options;
+        const cartId = makeCartId(product.id, colorHex, selectedSize);
         const resolvedPrice = unitPrice ?? product.price;
 
         const currentItems = get().items;
@@ -56,6 +57,7 @@ export const useCart = create<CartState>()(
             unitPrice: resolvedPrice,
             selectedColorHex: colorHex,
             selectedColorName: colorName,
+            selectedSize,
             selectedImageId: imageId,
             selectedImageUrl: imageUrl,
           };
@@ -89,6 +91,6 @@ export const useCart = create<CartState>()(
       totalPrice: () =>
         get().items.reduce((acc, item) => acc + item.unitPrice * item.quantity, 0),
     }),
-    { name: 'tps-cart-v2', partialize: (state) => ({ items: state.items }) }
+    { name: 'sienna-cart-v1', partialize: (state) => ({ items: state.items }) }
   )
 );

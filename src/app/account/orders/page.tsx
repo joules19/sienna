@@ -32,11 +32,11 @@ export default async function OrdersPage() {
       {/* Header */}
       <div>
         <nav className="flex items-center gap-2 mb-4 text-xs font-barlow font-bold text-gray-400 uppercase tracking-widest flex-wrap">
-          <Link href="/" className="hover:text-[#1A2B5E]">Home</Link>
+          <Link href="/" className="hover:text-[#8C5E3C]">Home</Link>
           <ChevronRight size={12} />
-          <span className="text-[#1A2B5E]">My Orders</span>
+          <span className="text-[#8C5E3C]">My Orders</span>
         </nav>
-        <h1 className="font-bungee text-2xl sm:text-3xl text-[#1A2B5E] uppercase">My Orders</h1>
+        <h1 className="font-bungee text-2xl sm:text-3xl text-[#8C5E3C] uppercase">My Orders</h1>
         <p className="font-barlow text-sm text-gray-500 mt-1">
           Signed in as {user.email}
         </p>
@@ -78,7 +78,7 @@ export default async function OrdersPage() {
                     {order.status}
                   </span>
                 </div>
-                <p className="font-barlow text-sm font-bold text-[#1A2B5E]">
+                <p className="font-barlow text-sm font-bold text-[#8C5E3C]">
                   {order.address_line1}, {order.city}
                 </p>
                 <p className="font-barlow text-xs text-gray-400">
@@ -93,7 +93,7 @@ export default async function OrdersPage() {
               </div>
 
               <div className="text-right shrink-0">
-                <p className="font-bungee text-lg text-[#1A2B5E]">
+                <p className="font-bungee text-lg text-[#8C5E3C]">
                   £{Number(order.total).toFixed(2)}
                 </p>
                 <p className="font-barlow text-xs text-gray-400">
@@ -110,7 +110,7 @@ export default async function OrdersPage() {
       <div className="flex gap-4">
         <Link
           href="/account/profile"
-          className="font-barlow text-xs font-bold text-[#1A2B5E] hover:underline uppercase tracking-widest"
+          className="font-barlow text-xs font-bold text-[#8C5E3C] hover:underline uppercase tracking-widest"
         >
           Edit Profile →
         </Link>

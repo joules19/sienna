@@ -1,6 +1,14 @@
 import { supabase } from '../supabase';
-import { ALL_PRODUCTS, getProductsByCategory as getStaticByCategory, getProductById as getStaticById } from '../data';
+import { ALL_PRODUCTS } from '../data';
 import type { Product, Category, ProductImage, ColorVariant } from '../types';
+
+function getStaticByCategory(category: Category): Product[] {
+  return ALL_PRODUCTS.filter(p => p.category === category);
+}
+
+function getStaticById(id: number): Product | undefined {
+  return ALL_PRODUCTS.find(p => p.id === id);
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapImageRow(row: any): ProductImage {
@@ -31,8 +39,9 @@ function mapColorRow(row: {
 
 function mapProductRow(row: {
   id: number; category: string; brand: string; model: string; specs: string;
-  condition: string; price: number; old_price: number | null; colors: string[];
-  in_stock: boolean; rating: number; reviews: number; description: string | null;
+  label: string; price: number; old_price: number | null; colors: string[];
+  sizes: string[]; in_stock: boolean; rating: number; reviews: number;
+  description: string | null; material: string | null; fit: string | null; collection: string | null;
 }): Product {
   return {
     id: row.id,
@@ -40,14 +49,18 @@ function mapProductRow(row: {
     brand: row.brand,
     model: row.model,
     specs: row.specs,
-    condition: row.condition as Product['condition'],
+    label: (row.label ?? 'New In') as Product['label'],
     price: row.price,
     oldPrice: row.old_price,
-    colors: row.colors,
+    colors: row.colors ?? [],
+    sizes: row.sizes ?? [],
     inStock: row.in_stock,
     rating: row.rating,
     reviews: row.reviews,
     description: row.description ?? undefined,
+    material: row.material ?? undefined,
+    fit: row.fit ?? undefined,
+    collection: row.collection ?? undefined,
   };
 }
 

@@ -2,20 +2,14 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  LayoutDashboard, Package, ShoppingCart, Wrench,
-  DollarSign, Menu, X, LogOut, ExternalLink
-} from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, Menu, X, LogOut, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  { href: '/admin',         label: 'Dashboard',       icon: LayoutDashboard, exact: true },
-  { href: '/admin/products',label: 'Products',         icon: Package         },
-  { href: '/admin/orders',  label: 'Orders',           icon: ShoppingCart    },
-  { href: '/admin/repairs', label: 'Repair Bookings',  icon: Wrench          },
-  { href: '/admin/sell',    label: 'Sell Inquiries',   icon: DollarSign      },
+  { href: '/admin',          label: 'Dashboard', icon: LayoutDashboard, exact: true },
+  { href: '/admin/products', label: 'Products',  icon: Package         },
+  { href: '/admin/orders',   label: 'Orders',    icon: ShoppingCart    },
 ];
 
 export function AdminSidebar() {
@@ -33,13 +27,7 @@ export function AdminSidebar() {
       {/* Logo */}
       <div className="p-5 border-b border-white/10">
         <Link href="/admin" onClick={() => setOpen(false)}>
-          <Image
-            src="/assets/logo.png"
-            alt="The Phone Shop"
-            width={140}
-            height={20}
-            className="h-5 w-auto brightness-0 invert"
-          />
+          <span className="font-bungee-inline text-2xl text-cream tracking-wide">SIENNA</span>
         </Link>
         <p className="font-bungee text-[9px] text-brand/60 tracking-widest mt-1.5 uppercase">
           Admin Panel
@@ -56,7 +44,7 @@ export function AdminSidebar() {
               href={item.href}
               onClick={() => setOpen(false)}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 font-barlow text-sm font-semibold rounded-none transition-all",
+                "flex items-center gap-3 px-4 py-3 font-barlow text-sm font-semibold transition-all",
                 active
                   ? "bg-brand text-black"
                   : "text-white/70 hover:text-white hover:bg-white/10"
@@ -93,20 +81,14 @@ export function AdminSidebar() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 h-full w-64 bg-[#1A2B5E] z-40 flex-col shadow-xl">
+      <aside className="hidden md:flex fixed left-0 top-0 h-full w-64 bg-black z-40 flex-col shadow-xl border-r border-brand/20">
         <SidebarContent />
       </aside>
 
       {/* Mobile top bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-[#1A2B5E] px-4 py-3 flex items-center justify-between shadow-lg">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-black px-4 py-3 flex items-center justify-between shadow-lg border-b border-brand/20">
         <Link href="/admin">
-          <Image
-            src="/assets/logo.png"
-            alt="The Phone Shop"
-            width={120}
-            height={18}
-            className="h-4 w-auto brightness-0 invert"
-          />
+          <span className="font-bungee-inline text-xl text-cream">SIENNA</span>
         </Link>
         <button onClick={() => setOpen(true)} className="text-white p-1">
           <Menu size={24} />
@@ -120,15 +102,9 @@ export function AdminSidebar() {
             className="fixed inset-0 bg-black/60 z-50 md:hidden"
             onClick={() => setOpen(false)}
           />
-          <aside className="fixed left-0 top-0 h-full w-72 bg-[#1A2B5E] z-50 md:hidden shadow-2xl flex flex-col">
+          <aside className="fixed left-0 top-0 h-full w-72 bg-black z-50 md:hidden shadow-2xl flex flex-col border-r border-brand/20">
             <div className="flex items-center justify-between p-4 border-b border-white/10">
-              <Image
-                src="/assets/logo.png"
-                alt="The Phone Shop"
-                width={120}
-                height={18}
-                className="h-4 w-auto brightness-0 invert"
-              />
+              <span className="font-bungee-inline text-xl text-cream">SIENNA</span>
               <button onClick={() => setOpen(false)} className="text-white/60 hover:text-white">
                 <X size={22} />
               </button>

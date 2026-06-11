@@ -27,7 +27,7 @@ export default async function AdminOrdersPage() {
   return (
     <div className="p-5 sm:p-8 flex flex-col gap-6">
       <div>
-        <h1 className="font-bungee text-2xl sm:text-3xl text-[#1A2B5E] uppercase">Orders</h1>
+        <h1 className="font-bungee text-2xl sm:text-3xl text-[#8C5E3C] uppercase">Orders</h1>
         <p className="font-barlow text-sm text-gray-500 mt-1">{orders.length} orders total</p>
       </div>
 
@@ -54,7 +54,7 @@ export default async function AdminOrdersPage() {
               <tr key={o.id} className="border-b border-gray-50 hover:bg-gray-50 transition-colors">
                 <td className="px-5 py-4 font-mono text-xs text-gray-400">{String(o.id).slice(0, 8)}…</td>
                 <td className="px-5 py-4">
-                  <div className="font-barlow text-sm font-bold text-[#1A2B5E]">{o.customer_name}</div>
+                  <div className="font-barlow text-sm font-bold text-[#8C5E3C]">{o.customer_name}</div>
                   <div className="font-barlow text-xs text-gray-400">{o.customer_email}</div>
                 </td>
                 <td className="px-5 py-4 font-barlow text-xs text-gray-500">
@@ -64,7 +64,7 @@ export default async function AdminOrdersPage() {
                   <div className="truncate">{o.address_line1}</div>
                   <div className="text-gray-400">{o.city}, {o.postcode}</div>
                 </td>
-                <td className="px-5 py-4 text-right font-bungee text-sm text-[#1A2B5E]">
+                <td className="px-5 py-4 text-right font-bungee text-sm text-[#8C5E3C]">
                   £{Number(o.total).toFixed(2)}
                 </td>
                 <td className="px-5 py-4">

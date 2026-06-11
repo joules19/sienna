@@ -11,11 +11,13 @@ interface ProductFormData {
   model: string;
   specs: string;
   category: string;
-  condition: string;
+  label: string;
   price: string;
   old_price: string;
   in_stock: boolean;
   description: string;
+  material: string;
+  fit: string;
 }
 
 interface ProductFormProps {
@@ -24,8 +26,8 @@ interface ProductFormProps {
   mode: 'new' | 'edit';
 }
 
-const CATEGORIES = ['phones', 'macbooks', 'laptops', 'desktops', 'accessories'];
-const CONDITIONS = ['New', 'Excellent', 'Good', 'Fair'];
+const CATEGORIES = ['dresses', 'tops', 'bottoms', 'bags', 'accessories'];
+const LABELS = ['New In', 'Bestseller', 'Sale', 'Limited'];
 
 export function ProductForm({ initialData, productId, mode }: ProductFormProps) {
   const router = useRouter();
@@ -34,12 +36,14 @@ export function ProductForm({ initialData, productId, mode }: ProductFormProps) 
     brand: initialData?.brand ?? '',
     model: initialData?.model ?? '',
     specs: initialData?.specs ?? '',
-    category: initialData?.category ?? 'phones',
-    condition: initialData?.condition ?? 'Good',
+    category: initialData?.category ?? 'dresses',
+    label: initialData?.label ?? 'New In',
     price: initialData?.price ?? '',
     old_price: initialData?.old_price ?? '',
     in_stock: initialData?.in_stock ?? true,
     description: initialData?.description ?? '',
+    material: initialData?.material ?? '',
+    fit: initialData?.fit ?? '',
   });
 
   function onChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
@@ -57,12 +61,15 @@ export function ProductForm({ initialData, productId, mode }: ProductFormProps) 
       model: form.model,
       specs: form.specs,
       category: form.category,
-      condition: form.condition,
+      label: form.label,
       price: parseFloat(form.price),
       old_price: form.old_price ? parseFloat(form.old_price) : null,
       in_stock: form.in_stock,
       description: form.description || null,
+      material: form.material || null,
+      fit: form.fit || null,
       colors: [],
+      sizes: [],
     };
 
     const url = mode === 'new'
@@ -129,9 +136,9 @@ export function ProductForm({ initialData, productId, mode }: ProductFormProps) 
           </select>
         </Field>
 
-        <Field label="Condition" required>
-          <select name="condition" value={form.condition} onChange={onChange} required className={inputCls}>
-            {CONDITIONS.map(c => <option key={c} value={c}>{c}</option>)}
+        <Field label="Label" required>
+          <select name="label" value={form.label} onChange={onChange} required className={inputCls}>
+            {LABELS.map(l => <option key={l} value={l}>{l}</option>)}
           </select>
         </Field>
 
@@ -170,6 +177,26 @@ export function ProductForm({ initialData, productId, mode }: ProductFormProps) 
             placeholder="Optional extended description shown on product page"
             rows={3}
             className={cn(inputCls, 'resize-none')}
+          />
+        </Field>
+
+        <Field label="Material — optional">
+          <input
+            name="material"
+            value={form.material}
+            onChange={onChange}
+            placeholder="e.g. 100% Silk"
+            className={inputCls}
+          />
+        </Field>
+
+        <Field label="Fit — optional">
+          <input
+            name="fit"
+            value={form.fit}
+            onChange={onChange}
+            placeholder="e.g. True to size. Model wears a 10."
+            className={inputCls}
           />
         </Field>
 

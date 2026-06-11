@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = await fetchProductById(parseInt(slug.split('-')[0], 10));
   if (!product) return { title: 'Product Not Found' };
   return {
-    title: `${product.model} | The Phone Shop`,
+    title: `${product.model} | SIENNA`,
     description: product.specs,
   };
 }
@@ -125,8 +125,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {related.length > 0 && (
         <section className="py-16 sm:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="font-bungee text-xl sm:text-2xl text-black mb-8 sm:mb-12 uppercase">
-              Frequently Bought Together
+            <h2 className="font-cormorant text-3xl sm:text-4xl text-black italic mb-8 sm:mb-12">
+              You May Also Love
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {related.map((p) => (

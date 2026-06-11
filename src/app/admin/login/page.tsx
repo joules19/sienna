@@ -81,13 +81,13 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen bg-[#1A2B5E] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#8C5E3C] flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex flex-col items-center mb-10">
           <Image
             src="/assets/logo.png"
-            alt="The Phone Shop"
+            alt="SIENNA"
             width={180}
             height={26}
             className="h-7 w-auto brightness-0 invert mb-4"

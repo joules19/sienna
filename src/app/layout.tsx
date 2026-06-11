@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { bungee, bungeeInline, barlow } from "@/lib/fonts";
+import { bungee, bungeeInline, barlow, cormorant } from "@/lib/fonts";
 import { ShopShell } from "@/components/layout/ShopShell";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "The Phone Shop | Premium Tech & Gadgets UK",
-  description: "Top prices on phones, MacBooks, laptops and gadgets. Quality-checked devices, 12-month warranty, free next-day UK delivery.",
+  title: "SIENNA | Women's Fashion Boutique UK",
+  description: "Discover SIENNA — curated women's fashion. Dresses, tops, bags and accessories crafted to last. Free UK delivery. Wear your story.",
 };
 
 export default function RootLayout({
@@ -16,12 +17,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bungee.variable} ${bungeeInline.variable} ${barlow.variable} antialiased overflow-x-hidden`}
+      className={`${bungee.variable} ${bungeeInline.variable} ${barlow.variable} ${cormorant.variable} antialiased overflow-x-hidden`}
     >
-      <body className="min-h-screen flex flex-col bg-[#F5F5F5] text-[#0D0D0D] font-barlow overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-cream text-black font-barlow overflow-x-hidden">
         <AuthProvider>
           <ShopShell>{children}</ShopShell>
         </AuthProvider>
+        <ScrollToTop />
         <Toaster richColors position="bottom-right" />
       </body>
     </html>

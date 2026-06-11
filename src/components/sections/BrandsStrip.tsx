@@ -4,23 +4,25 @@ export function BrandsStrip() {
   const doubled = [...BRANDS_DATA, ...BRANDS_DATA];
 
   return (
-    <section className="bg-white border-y border-gray-100 py-7 overflow-hidden">
+    <section className="bg-cream border-y border-gray-200 py-7 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 mb-4 flex items-center gap-3">
+        <div className="w-6 h-0.5 bg-brand" />
+        <span className="font-barlow text-[10px] font-bold text-gray-400 uppercase tracking-[0.25em]">
+          Our Brands
+        </span>
+      </div>
       <div className="relative">
-        {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-cream to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-cream to-transparent z-10 pointer-events-none" />
 
-        <div className="flex items-center gap-16 animate-marquee w-max">
+        <div className="flex items-center gap-14 animate-marquee w-max">
           {doubled.map((brand, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <span
               key={i}
-              src={brand.icon}
-              alt={brand.name}
-              width={110}
-              height={36}
-              className="h-9 w-auto object-contain grayscale opacity-30 hover:opacity-70 hover:grayscale-0 transition-all duration-300 flex-shrink-0"
-            />
+              className="font-cormorant text-xl font-600 text-gray-300 hover:text-brand transition-colors duration-300 flex-shrink-0 cursor-default tracking-wide"
+            >
+              {brand.name}
+            </span>
           ))}
         </div>
       </div>

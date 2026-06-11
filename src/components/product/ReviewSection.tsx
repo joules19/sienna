@@ -66,7 +66,7 @@ function ReviewCard({ review }: { review: Review }) {
     <div className="border-b border-gray-100 py-6 last:border-none flex flex-col gap-3">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#1A2B5E] rounded-full flex items-center justify-center text-white font-bungee text-sm">
+          <div className="w-9 h-9 bg-[#8C5E3C] rounded-full flex items-center justify-center text-white font-bungee text-sm">
             {review.reviewerName.charAt(0).toUpperCase()}
           </div>
           <div>
@@ -298,7 +298,7 @@ function ReviewForm({
       <button
         type="submit"
         disabled={submitting}
-        className="self-start bg-[#1A2B5E] text-white font-bungee text-xs px-8 py-4 shadow-retro-sm hover:bg-[#142040] transition-all disabled:opacity-60 flex items-center gap-2"
+        className="self-start bg-[#8C5E3C] text-white font-bungee text-xs px-8 py-4 shadow-retro-sm hover:bg-[#7A4F30] transition-all disabled:opacity-60 flex items-center gap-2"
       >
         {submitting ? (
           <>
@@ -356,7 +356,7 @@ export function ReviewSection({ productId, initialReviews, initialStats }: Props
             {stats.count > 0 && (
               <div className="flex items-center gap-3 mt-2">
                 <Stars rating={stats.average} />
-                <span className="font-bungee text-xl text-[#1A2B5E]">
+                <span className="font-bungee text-xl text-[#8C5E3C]">
                   {stats.average.toFixed(1)}
                 </span>
                 <span className="font-barlow text-sm text-gray-400 font-medium">
@@ -377,7 +377,7 @@ export function ReviewSection({ productId, initialReviews, initialStats }: Props
         {stats.count > 0 && (
           <div className="bg-[#F8F8F8] p-5 sm:p-6 mb-8 flex flex-col sm:flex-row gap-6 sm:items-center">
             <div className="text-center shrink-0">
-              <p className="font-bungee text-5xl text-[#1A2B5E]">{stats.average.toFixed(1)}</p>
+              <p className="font-bungee text-5xl text-[#8C5E3C]">{stats.average.toFixed(1)}</p>
               <Stars rating={stats.average} size={14} />
               <p className="font-barlow text-xs text-gray-400 mt-1">{stats.count} reviews</p>
             </div>
@@ -397,7 +397,7 @@ export function ReviewSection({ productId, initialReviews, initialStats }: Props
         {/* Review form */}
         {showForm && (
           <div className="bg-white border-2 border-gray-100 p-6 sm:p-8 mb-8">
-            <h3 className="font-bungee text-sm text-[#1A2B5E] uppercase mb-6">
+            <h3 className="font-bungee text-sm text-[#8C5E3C] uppercase mb-6">
               Write a Review
             </h3>
             <ReviewForm productId={productId} onSubmitted={handleNewReview} />
@@ -412,7 +412,7 @@ export function ReviewSection({ productId, initialReviews, initialStats }: Props
             </p>
             <button
               onClick={() => setShowForm(true)}
-              className="font-barlow text-sm font-bold text-[#1A2B5E] hover:underline"
+              className="font-barlow text-sm font-bold text-[#8C5E3C] hover:underline"
             >
               Write a review →
             </button>
@@ -428,7 +428,7 @@ export function ReviewSection({ productId, initialReviews, initialStats }: Props
         {reviews.length > 4 && !showAll && (
           <button
             onClick={() => setShowAll(true)}
-            className="mt-4 flex items-center gap-2 font-barlow text-sm font-bold text-[#1A2B5E] hover:underline"
+            className="mt-4 flex items-center gap-2 font-barlow text-sm font-bold text-[#8C5E3C] hover:underline"
           >
             Show all {reviews.length} reviews <ChevronDown size={16} />
           </button>

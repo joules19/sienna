@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!meta) return { title: 'Category Not Found' };
 
   return {
-    title: `${meta.label} | The Phone Shop`,
+    title: `${meta.label} | SIENNA`,
     description: meta.subtitle,
   };
 }
@@ -68,15 +68,14 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   return (
     <div className="flex flex-col min-h-screen">
       {/* Category Header */}
-      <div className="relative bg-[#1A2B5E] py-12 sm:py-14 border-b-[3px] border-brand px-4 sm:px-6 overflow-hidden">
-        {/* Grid overlay — matches homepage hero */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,193,7,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,193,7,0.04)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
-        {/* Ambient glow */}
-        <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-brand/5 blur-[120px] pointer-events-none" />
+      <div className="relative bg-black py-12 sm:py-16 border-b-[3px] border-brand px-4 sm:px-6 overflow-hidden">
+        {/* Warm ambient glow */}
+        <div className="absolute top-0 right-0 w-[600px] h-[300px] rounded-full bg-brand/10 blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[200px] rounded-full bg-brand/5 blur-[100px] pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 mb-7" aria-label="Breadcrumb">
+          <nav className="flex items-center gap-2 mb-8" aria-label="Breadcrumb">
             <Link href="/" className="font-barlow text-[11px] font-bold text-white/40 hover:text-white uppercase tracking-wider transition-colors">
               Home
             </Link>
@@ -88,22 +87,22 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
           {/* Heading row */}
           <div className="flex items-end justify-between gap-6">
-            <div className="flex flex-col gap-2.5">
-              <span className="font-bungee text-[11px] text-white/40 tracking-[0.25em] uppercase">
+            <div className="flex flex-col gap-3">
+              <span className="font-cormorant italic text-base text-white/40">
                 {meta.subtitle}
               </span>
-              <h1 className="font-bungee-inline text-4xl sm:text-5xl md:text-[72px] leading-none text-white">
+              <h1 className="font-bungee-inline text-4xl sm:text-5xl md:text-[72px] leading-none text-cream">
                 {meta.label.toUpperCase()}
               </h1>
             </div>
 
-            {/* Product count — available server-side */}
+            {/* Product count */}
             <div className="hidden sm:flex flex-col items-end shrink-0 pb-1">
               <span className="font-bungee text-4xl md:text-5xl text-brand leading-none">
                 {products.length}
               </span>
               <span className="font-barlow text-[10px] font-bold text-white/30 uppercase tracking-[0.2em] mt-1">
-                Products
+                Pieces
               </span>
             </div>
           </div>
@@ -137,7 +136,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             <div className="w-24 h-24 bg-gray-50 flex items-center justify-center text-gray-200 rounded-full mb-6">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
             </div>
-            <h2 className="font-bungee text-2xl text-gray-300 uppercase mb-4">No products matching your filters</h2>
+            <h2 className="font-cormorant text-3xl text-gray-300 italic mb-4">Nothing here yet</h2>
             <p className="font-barlow text-gray-400 max-w-sm">
               We couldn't find anything matching your current selection. Try broadening your filters or clearing them all.
             </p>

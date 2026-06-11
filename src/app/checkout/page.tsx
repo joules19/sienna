@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { loadStripe } from '@stripe/stripe-js';
 import {
   Elements,
@@ -17,7 +18,6 @@ import {
   CreditCard, Truck, Clock, RotateCcw, CheckCircle2, Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { DeviceSVG } from '@/components/ui/DeviceSVG';
 
 // Stripe publishable key — safe to expose in client code.
 const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
@@ -219,7 +219,7 @@ export default function CheckoutPage() {
         {!user && (
           <p className="font-barlow text-sm text-gray-500 max-w-xs">
             Want to track this order?{' '}
-            <Link href="/account/register" className="text-[#1A2B5E] font-bold hover:underline">
+            <Link href="/account/register" className="text-brand font-bold hover:underline">
               Create a free account
             </Link>{' '}
             with the same email.
@@ -284,13 +284,13 @@ export default function CheckoutPage() {
 
           {/* Guest / sign-in nudge */}
           {step === 1 && !user && (
-            <div className="bg-[#1A2B5E]/5 border border-[#1A2B5E]/20 px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
-              <p className="font-barlow text-sm text-[#1A2B5E] font-medium">
+            <div className="bg-[#8C5E3C]/5 border border-[#8C5E3C]/20 px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
+              <p className="font-barlow text-sm text-brand font-medium">
                 Have an account? Sign in to pre-fill your details.
               </p>
               <Link
                 href={`/account/login?redirect=/checkout`}
-                className="font-bungee text-[10px] px-5 py-2.5 bg-[#1A2B5E] text-white shadow-retro-sm hover:bg-[#142040] transition-all shrink-0"
+                className="font-bungee text-[10px] px-5 py-2.5 bg-[#8C5E3C] text-white shadow-retro-sm hover:bg-[#7A4F30] transition-all shrink-0"
               >
                 SIGN IN
               </Link>
@@ -438,7 +438,7 @@ export default function CheckoutPage() {
                         appearance: {
                           theme: 'flat',
                           variables: {
-                            colorPrimary: '#1A2B5E',
+                            colorPrimary: '#8C5E3C',
                             colorBackground: '#F8F8F8',
                             fontFamily: 'var(--font-barlow), sans-serif',
                             borderRadius: '0px',
@@ -504,9 +504,21 @@ export default function CheckoutPage() {
             <div className="flex flex-col gap-5 mb-8 max-h-[300px] overflow-y-auto no-scrollbar pr-2">
               {items.map((item) => (
                 <div key={item.cartId} className="flex gap-4 items-center">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F8F8F8] border border-gray-100 flex items-center justify-center relative shrink-0">
-                    <DeviceSVG category={item.category} size={22} className="text-gray-300" />
-                    <span className="absolute -top-2 -right-2 w-5 h-5 bg-black text-brand font-bungee text-[10px] flex items-center justify-center rounded-full border border-brand">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F8F8F8] border border-gray-100 relative shrink-0 overflow-hidden">
+                    {item.selectedImageUrl ? (
+                      <Image
+                        src={item.selectedImageUrl}
+                        alt={item.model}
+                        fill
+                        className="object-cover"
+                        sizes="64px"
+                      />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center font-cormorant italic text-3xl text-gray-200">
+                        {item.brand.charAt(0)}
+                      </span>
+                    )}
+                    <span className="absolute -top-2 -right-2 w-5 h-5 bg-black text-brand font-bungee text-[10px] flex items-center justify-center rounded-full border border-brand z-10">
                       {item.quantity}
                     </span>
                   </div>
@@ -515,7 +527,7 @@ export default function CheckoutPage() {
                       {item.model}
                     </div>
                     {item.selectedColorName && (
-                      <div className="font-barlow text-[11px] text-[#1A2B5E] font-bold">
+                      <div className="font-barlow text-[11px] text-brand font-bold">
                         {item.selectedColorName}
                       </div>
                     )}

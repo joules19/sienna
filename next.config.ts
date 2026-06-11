@@ -52,6 +52,14 @@ const nextConfig: NextConfig = {
         protocol: 'http',
         hostname: 'www.ebay.co.uk',
       },
+      {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
 
 
     ],

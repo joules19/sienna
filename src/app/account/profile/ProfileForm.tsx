@@ -102,11 +102,11 @@ export function ProfileForm({ userId, email, initialData }: Props) {
         <button
           type="submit"
           disabled={saving}
-          className="bg-[#1A2B5E] text-white font-bungee text-xs px-8 py-4 shadow-retro-sm hover:bg-[#142040] transition-all disabled:opacity-60 flex items-center gap-2"
+          className="bg-[#8C5E3C] text-white font-bungee text-xs px-8 py-4 shadow-retro-sm hover:bg-[#7A4F30] transition-all disabled:opacity-60 flex items-center gap-2"
         >
           {saving ? <><Loader2 size={14} className="animate-spin" /> SAVING…</> : <><Save size={14} /> SAVE PROFILE</>}
         </button>
-        <Link href="/account/orders" className="font-barlow text-xs font-bold text-[#1A2B5E] hover:underline uppercase tracking-widest">
+        <Link href="/account/orders" className="font-barlow text-xs font-bold text-[#8C5E3C] hover:underline uppercase tracking-widest">
           ← My Orders
         </Link>
       </div>

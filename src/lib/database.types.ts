@@ -3,6 +3,18 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export interface Database {
   public: {
     Tables: {
+      collections: {
+        Row: {
+          id: number;
+          slug: string;
+          name: string;
+          description: string | null;
+          is_active: boolean;
+          created_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['collections']['Row'], 'id' | 'created_at'> & { id?: number };
+        Update: Partial<Database['public']['Tables']['collections']['Insert']>;
+      };
       products: {
         Row: {
           id: number;
@@ -10,14 +22,18 @@ export interface Database {
           brand: string;
           model: string;
           specs: string;
-          condition: string;
+          label: string;
           price: number;
           old_price: number | null;
           colors: string[];
+          sizes: string[];
           in_stock: boolean;
           rating: number;
           reviews: number;
           description: string | null;
+          material: string | null;
+          fit: string | null;
+          collection: string | null;
           created_at: string;
         };
         Insert: Omit<Database['public']['Tables']['products']['Row'], 'id' | 'created_at'> & { id?: number };
@@ -48,6 +64,17 @@ export interface Database {
         Insert: Omit<Database['public']['Tables']['color_variants']['Row'], 'id'> & { id?: string };
         Update: Partial<Database['public']['Tables']['color_variants']['Insert']>;
       };
+      size_variants: {
+        Row: {
+          id: string;
+          product_id: number;
+          size: string;
+          in_stock: boolean;
+          stock_qty: number;
+        };
+        Insert: Omit<Database['public']['Tables']['size_variants']['Row'], 'id'> & { id?: string };
+        Update: Partial<Database['public']['Tables']['size_variants']['Insert']>;
+      };
       orders: {
         Row: {
           id: string;
@@ -73,41 +100,24 @@ export interface Database {
           quantity: number;
           price_at_purchase: number;
           selected_color: string | null;
+          selected_size: string | null;
           selected_image_id: string | null;
         };
         Insert: Omit<Database['public']['Tables']['order_items']['Row'], 'id'> & { id?: number };
         Update: Partial<Database['public']['Tables']['order_items']['Insert']>;
       };
-      repair_bookings: {
+      product_reviews: {
         Row: {
           id: string;
-          service_name: string;
-          customer_name: string;
-          customer_email: string;
-          customer_phone: string;
-          device_description: string;
-          preferred_date: string;
-          status: string;
+          product_id: number;
+          user_id: string | null;
+          author_name: string;
+          rating: number;
+          body: string | null;
           created_at: string;
         };
-        Insert: Omit<Database['public']['Tables']['repair_bookings']['Row'], 'id' | 'created_at'> & { id?: string };
-        Update: Partial<Database['public']['Tables']['repair_bookings']['Insert']>;
-      };
-      sell_inquiries: {
-        Row: {
-          id: string;
-          brand: string;
-          model: string;
-          condition: string;
-          quoted_price: number;
-          customer_name: string | null;
-          customer_email: string | null;
-          customer_phone: string | null;
-          status: string;
-          created_at: string;
-        };
-        Insert: Omit<Database['public']['Tables']['sell_inquiries']['Row'], 'id' | 'created_at'> & { id?: string };
-        Update: Partial<Database['public']['Tables']['sell_inquiries']['Insert']>;
+        Insert: Omit<Database['public']['Tables']['product_reviews']['Row'], 'id' | 'created_at'> & { id?: string };
+        Update: Partial<Database['public']['Tables']['product_reviews']['Insert']>;
       };
     };
   };

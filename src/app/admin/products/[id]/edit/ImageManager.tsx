@@ -136,7 +136,7 @@ export function ImageManager({ productId, initialImages, disabled }: ImageManage
                 {img.price_modifier !== 0 && (
                   <p className={cn(
                     "font-bungee text-xs",
-                    img.price_modifier < 0 ? "text-green-600" : "text-[#1A2B5E]"
+                    img.price_modifier < 0 ? "text-green-600" : "text-brand"
                   )}>
                     {img.price_modifier > 0 ? '+' : ''}£{img.price_modifier.toFixed(2)}
                   </p>
@@ -169,7 +169,7 @@ export function ImageManager({ productId, initialImages, disabled }: ImageManage
 
       {!disabled && (
         <div className="border-2 border-dashed border-gray-200 p-6 flex flex-col gap-5">
-          <h3 className="font-bungee text-sm text-[#1A2B5E] uppercase">Add Image</h3>
+          <h3 className="font-bungee text-sm text-brand uppercase">Add Image</h3>
 
           {/* File upload */}
           <div>
@@ -177,7 +177,7 @@ export function ImageManager({ productId, initialImages, disabled }: ImageManage
               Upload file to Supabase Storage
             </label>
             <label className={cn(
-              "cursor-pointer flex items-center gap-3 px-5 py-3 border-2 border-dashed border-gray-200 hover:border-brand transition-colors font-barlow text-sm text-gray-500 hover:text-[#1A2B5E] w-fit",
+              "cursor-pointer flex items-center gap-3 px-5 py-3 border-2 border-dashed border-gray-200 hover:border-brand transition-colors font-barlow text-sm text-gray-500 hover:text-brand w-fit",
               uploading && "opacity-60 pointer-events-none"
             )}>
               {uploading ? <><Loader2 size={16} className="animate-spin" /> Uploading...</> : <><Upload size={16} /> Choose image file</>}
@@ -189,7 +189,7 @@ export function ImageManager({ productId, initialImages, disabled }: ImageManage
           <button
             type="button"
             onClick={() => setAddingUrl(v => !v)}
-            className="font-barlow text-xs text-[#1A2B5E] hover:underline font-bold uppercase tracking-widest w-fit"
+            className="font-barlow text-xs text-brand hover:underline font-bold uppercase tracking-widest w-fit"
           >
             {addingUrl ? '− Cancel' : '+ Add by URL'}
           </button>
@@ -245,7 +245,7 @@ export function ImageManager({ productId, initialImages, disabled }: ImageManage
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="bg-[#1A2B5E] text-white font-bungee text-xs px-6 py-3 shadow-retro-sm hover:bg-[#142040] transition-all flex items-center gap-2"
+                  className="bg-[#8C5E3C] text-white font-bungee text-xs px-6 py-3 shadow-retro-sm hover:bg-[#7A4F30] transition-all flex items-center gap-2"
                 >
                   <Plus size={14} /> ADD IMAGE
                 </button>

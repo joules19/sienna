@@ -106,7 +106,7 @@ function LoginForm() {
             type="button"
             onClick={handleForgotPassword}
             disabled={loading}
-            className="font-barlow text-[11px] text-[#1A2B5E] hover:underline font-bold disabled:opacity-50"
+            className="font-barlow text-[11px] text-[#8C5E3C] hover:underline font-bold disabled:opacity-50"
           >
             Forgot password?
           </button>
@@ -149,7 +149,7 @@ function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-[#1A2B5E] text-white font-bungee text-sm py-4 tracking-widest hover:bg-[#142040] transition-all disabled:opacity-60 flex items-center justify-center gap-3 shadow-retro-sm mt-2"
+        className="w-full bg-[#8C5E3C] text-white font-bungee text-sm py-4 tracking-widest hover:bg-[#7A4F30] transition-all disabled:opacity-60 flex items-center justify-center gap-3 shadow-retro-sm mt-2"
       >
         {loading ? (
           <>
@@ -171,15 +171,15 @@ export default function LoginPage() {
           {/* <Link href="/">
             <Image
               src="/assets/logo.png"
-              alt="The Phone Shop"
+              alt="SIENNA"
               width={160}
               height={24}
               className="h-6 w-auto mx-auto mb-6"
             />
           </Link> */}
-          <h1 className="font-bungee text-2xl text-[#1A2B5E] uppercase">Sign In</h1>
+          <h1 className="font-bungee text-2xl text-[#8C5E3C] uppercase">Sign In</h1>
           <p className="font-barlow text-sm text-gray-500 mt-1">
-            Welcome back to The Phone Shop
+            Welcome back to SIENNA
           </p>
         </div>
 
@@ -198,13 +198,13 @@ export default function LoginPage() {
         <div className="flex flex-col items-center gap-3 mt-6 text-center">
           <p className="font-barlow text-sm text-gray-500">
             Don&apos;t have an account?{' '}
-            <Link href="/account/register" className="font-bold text-[#1A2B5E] hover:underline">
+            <Link href="/account/register" className="font-bold text-[#8C5E3C] hover:underline">
               Create one free
             </Link>
           </p>
           <p className="font-barlow text-xs text-gray-400">
             Or{' '}
-            <Link href="/checkout" className="font-bold text-[#1A2B5E] hover:underline">
+            <Link href="/checkout" className="font-bold text-[#8C5E3C] hover:underline">
               continue as guest
             </Link>{' '}
             — no account needed.

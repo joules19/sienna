@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Truck } from 'lucide-react';
 import { useCart } from '@/lib/store';
-import { DeviceSVG } from '@/components/ui/DeviceSVG';
+// Fashion placeholder — no DeviceSVG in this project
 import Link from 'next/link';
 import { generateProductSlug } from '@/lib/utils';
 
@@ -35,20 +35,20 @@ export function CartDrawer() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 h-full w-full max-w-md bg-white flex flex-col shadow-2xl border-l-[3px] border-black pointer-events-auto"
+              className="absolute right-0 top-0 h-full w-full max-w-md bg-cream flex flex-col shadow-2xl border-l-[3px] border-black pointer-events-auto"
             >
               {/* Header */}
-              <div className="px-5 sm:px-6 py-4 bg-brand border-b-[3px] border-black flex items-center justify-between">
+              <div className="px-5 sm:px-6 py-4 bg-black border-b-[3px] border-brand flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <ShoppingBag size={22} strokeWidth={2.5} />
-                  <h2 className="font-bungee text-lg text-black uppercase tracking-wide">
-                    Your Cart
-                    <span className="ml-2 text-black/50 text-base">({totalItems()})</span>
+                  <ShoppingBag size={22} strokeWidth={2.5} className="text-brand" />
+                  <h2 className="font-bungee text-lg text-cream uppercase tracking-wide">
+                    Your Bag
+                    <span className="ml-2 text-cream/50 text-base">({totalItems()})</span>
                   </h2>
                 </div>
                 <button
                   onClick={() => toggleCart(false)}
-                  className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-black/10 transition-colors"
+                  className="w-9 h-9 flex items-center justify-center text-cream hover:text-brand rounded-full hover:bg-white/10 transition-colors"
                   aria-label="Close cart"
                 >
                   <X size={20} strokeWidth={2.5} />
@@ -67,9 +67,9 @@ export function CartDrawer() {
                       Browse our range and add something you love.
                     </p>
                     <Link
-                      href="/collections/phones"
+                      href="/collections/dresses"
                       onClick={() => toggleCart(false)}
-                      className="mt-2 inline-flex items-center gap-2 bg-brand text-black font-bungee text-xs px-6 py-3 shadow-[3px_3px_0_rgba(0,0,0,0.15)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_rgba(0,0,0,0.15)] transition-all"
+                      className="mt-2 inline-flex items-center gap-2 bg-brand text-cream font-bungee text-xs px-6 py-3 shadow-retro-sm hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
                     >
                       START SHOPPING <ArrowRight size={14} />
                     </Link>
@@ -86,18 +86,18 @@ export function CartDrawer() {
                         <Link
                           href={`/product/${generateProductSlug(item.id, item.brand, item.model)}`}
                           onClick={() => toggleCart(false)}
-                          className="w-20 h-20 bg-[#F8F8F8] border border-gray-100 flex items-center justify-center shrink-0 overflow-hidden hover:border-brand transition-colors"
+                          className="w-20 h-24 bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0 overflow-hidden hover:border-brand transition-colors"
                         >
                           {thumbUrl ? (
                             <Image
                               src={thumbUrl}
                               alt={item.model}
                               width={80}
-                              height={80}
-                              className="w-full h-full object-contain p-1"
+                              height={96}
+                              className="w-full h-full object-cover"
                             />
                           ) : (
-                            <DeviceSVG category={item.category} size={34} className="text-gray-300" />
+                            <span className="font-cormorant italic text-4xl text-gray-300">{item.brand.charAt(0)}</span>
                           )}
                         </Link>
 
@@ -121,9 +121,9 @@ export function CartDrawer() {
                           </div>
 
                           {/* Variant + specs */}
-                          {item.selectedColorName && (
-                            <p className="font-barlow text-[11px] text-[#1A2B5E] font-bold">
-                              {item.selectedColorName}
+                          {(item.selectedColorName || item.selectedSize) && (
+                            <p className="font-barlow text-[11px] text-brand font-bold">
+                              {[item.selectedColorName, item.selectedSize].filter(Boolean).join(' · ')}
                             </p>
                           )}
                           <p className="font-barlow text-[11px] text-gray-400 font-medium line-clamp-1">
@@ -173,7 +173,7 @@ export function CartDrawer() {
 
               {/* Footer */}
               {items.length > 0 && (
-                <div className="px-5 sm:px-6 py-5 bg-white border-t-[2px] border-black">
+                <div className="px-5 sm:px-6 py-5 bg-cream border-t-[2px] border-black">
                   {/* Shipping note */}
                   <div className="flex items-center gap-2 mb-4 px-3 py-2 bg-gray-50 border border-gray-200">
                     <Truck size={14} className="text-gray-400 shrink-0" strokeWidth={2} />
@@ -196,7 +196,7 @@ export function CartDrawer() {
                   <Link
                     href="/checkout"
                     onClick={() => toggleCart(false)}
-                    className="w-full bg-[#1A2B5E] text-white font-bungee text-sm py-4 tracking-widest shadow-[4px_4px_0_rgba(0,0,0,0.3)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_rgba(0,0,0,0.3)] transition-all flex items-center justify-center gap-3"
+                    className="w-full bg-black text-cream font-bungee text-sm py-4 tracking-widest shadow-retro-md hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-retro-sm transition-all flex items-center justify-center gap-3"
                   >
                     PROCEED TO CHECKOUT <ArrowRight size={17} />
                   </Link>

@@ -1,102 +1,87 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { DeviceSVG } from '@/components/ui/DeviceSVG';
-import type { Category } from '@/lib/types';
 
-const categories: Array<{
-  label: string;
-  subtitle: string;
-  href: string;
-  category: Category;
-  accent: string;
-  count: string;
-  featured?: boolean;
-}> = [
+const categories = [
   {
-    label: 'Mobile Phones',
-    subtitle: 'iPhone SE to iPhone 14 · Samsung Galaxy · Google Pixel',
-    href: '/collections/phones',
-    category: 'phones',
-    accent: '#FFC107',
-    count: '15+ models',
+    label: 'Dresses',
+    subtitle: 'Midi, maxi, mini & wrap — the hero category',
+    href: '/collections/dresses',
+    accent: '#8C5E3C',
+    count: '12 styles',
     featured: true,
+    emoji: '✦',
   },
   {
-    label: 'Apple MacBooks',
-    subtitle: 'M1, M2 & Intel — all grades',
-    href: '/collections/macbooks',
-    category: 'macbooks',
-    accent: '#60A5FA',
-    count: '7+ models',
+    label: 'Bags',
+    subtitle: 'Totes, crossbodies & evening clutches',
+    href: '/collections/bags',
+    accent: '#C9A96E',
+    count: '10 styles',
+    emoji: '◈',
   },
   {
-    label: 'Windows Laptops',
-    subtitle: 'Dell, Lenovo, HP business grade',
-    href: '/collections/laptops',
-    category: 'laptops',
-    accent: '#A78BFA',
-    count: '9+ models',
+    label: 'Tops & Knitwear',
+    subtitle: 'Blouses, bodysuits, cashmere knits',
+    href: '/collections/tops',
+    accent: '#C4A882',
+    count: '10 styles',
+    emoji: '◆',
   },
   {
-    label: 'Desktop PCs',
-    subtitle: 'SFF, MFF & Tower systems',
-    href: '/collections/desktops',
-    category: 'desktops',
-    accent: '#34D399',
-    count: '6+ models',
+    label: 'Bottoms',
+    subtitle: 'Trousers, skirts, jeans & shorts',
+    href: '/collections/bottoms',
+    accent: '#5C4338',
+    count: '10 styles',
+    emoji: '◇',
   },
   {
     label: 'Accessories',
-    subtitle: 'Chargers, cables, audio & more',
+    subtitle: 'Jewellery, scarves, belts & sunglasses',
     href: '/collections/accessories',
-    category: 'accessories',
-    accent: '#FB923C',
-    count: '9+ items',
+    accent: '#E8D5C4',
+    count: '10 styles',
+    emoji: '◉',
   },
 ];
 
 function CategoryCard({
-  label, subtitle, href, category, accent, count, featured,
+  label, subtitle, href, accent, count, featured, emoji,
 }: (typeof categories)[0]) {
   return (
     <Link
       href={href}
-      className="group relative overflow-hidden bg-[#111111] border border-gray-800 p-7 flex flex-col gap-3 hover:border-gray-600 hover:bg-[#161616] transition-all duration-200"
+      className="group relative overflow-hidden bg-black border border-gray-800 p-7 flex flex-col gap-3 hover:border-gray-600 transition-all duration-200"
     >
       {/* Accent line */}
-      <div className="w-10 h-[3px] transition-all duration-200 group-hover:w-16" style={{ backgroundColor: accent }} />
+      <div className="w-10 h-[3px] transition-all duration-300 group-hover:w-16" style={{ backgroundColor: accent }} />
 
       <div>
-        <span className="font-barlow text-[10px] font-bold uppercase tracking-[0.2em] text-gray-600">
-          {count}
-        </span>
-        <h3
-          className={`font-bungee text-white mt-1 transition-colors duration-200 group-hover:text-white/90 ${
-            featured ? 'text-2xl md:text-3xl' : 'text-xl'
-          }`}
-        >
+        <span className="font-barlow text-[10px] font-bold uppercase tracking-[0.2em] text-gray-600">{count}</span>
+        <h3 className={`font-cormorant text-cream mt-1 transition-colors group-hover:text-white/90 ${featured ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>
           {label}
         </h3>
         <p className="font-barlow text-sm text-gray-500 mt-2 leading-snug">{subtitle}</p>
       </div>
 
-      <div className="flex items-center gap-1.5 font-barlow text-xs font-bold text-gray-600 group-hover:text-white transition-colors mt-auto">
+      <div className="flex items-center gap-1.5 font-barlow text-xs font-bold text-gray-600 group-hover:text-cream transition-colors mt-auto">
         Shop now
         <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform duration-200" />
       </div>
 
-      {/* Ghost device icon */}
+      {/* Ghost accent character */}
       <div
-        className="absolute right-5 bottom-3 opacity-[0.06] group-hover:opacity-[0.1] transition-opacity duration-200 pointer-events-none"
+        className="absolute right-6 bottom-4 font-cormorant opacity-[0.06] group-hover:opacity-[0.12] transition-opacity duration-300 pointer-events-none select-none"
         aria-hidden="true"
+        style={{ fontSize: featured ? '96px' : '72px', color: accent, lineHeight: 1 }}
       >
-        <DeviceSVG category={category} size={featured ? 100 : 72} />
+        {emoji}
       </div>
 
-      {/* Subtle glow on hover */}
+      {/* Glow on hover */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{ background: `radial-gradient(circle at 0% 0%, ${accent}0a 0%, transparent 60%)` }}
+        style={{ background: `radial-gradient(circle at 0% 0%, ${accent}10 0%, transparent 65%)` }}
       />
     </Link>
   );
@@ -106,26 +91,21 @@ export function CategoryGrid() {
   const [featured, ...rest] = categories;
 
   return (
-    <section className="bg-[#0A0A0A] py-20 md:py-24">
+    <section className="bg-[#0E0906] py-20 md:py-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-4 mb-4">
           <div className="w-8 h-0.5 bg-brand" />
-          <span className="font-barlow text-xs font-bold text-brand uppercase tracking-[0.2em]">
-            Browse Categories
-          </span>
+          <span className="font-barlow text-xs font-bold text-brand uppercase tracking-[0.2em]">Browse Categories</span>
         </div>
-        <h2 className="font-bungee text-4xl md:text-5xl text-white uppercase leading-none mb-12">
-          SHOP BY<br />
-          <span className="text-gray-700">CATEGORY</span>
+        <h2 className="font-cormorant font-300 text-5xl md:text-6xl text-cream leading-none mb-12">
+          Shop by<br />
+          <em className="text-gray-600">category</em>
         </h2>
 
-        {/* Bento-style grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Featured tall card */}
           <div className="lg:row-span-2">
             <CategoryCard {...featured} />
           </div>
-          {/* 4 smaller cards */}
           {rest.map(cat => (
             <CategoryCard key={cat.href} {...cat} />
           ))}

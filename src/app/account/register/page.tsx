@@ -85,14 +85,14 @@ function RegisterForm() {
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
           <CheckCircle2 size={32} className="text-green-600" />
         </div>
-        <h2 className="font-bungee text-xl text-[#1A2B5E] uppercase">Check Your Email</h2>
+        <h2 className="font-bungee text-xl text-[#8C5E3C] uppercase">Check Your Email</h2>
         <p className="font-barlow text-sm text-gray-600 max-w-sm">
           We sent a confirmation link to <strong>{email}</strong>. Click it to
           activate your account and then sign in.
         </p>
         <Link
           href="/account/login"
-          className="bg-[#1A2B5E] text-white font-bungee text-xs px-8 py-3.5 shadow-retro-sm hover:bg-[#142040] transition-all mt-2"
+          className="bg-[#8C5E3C] text-white font-bungee text-xs px-8 py-3.5 shadow-retro-sm hover:bg-[#7A4F30] transition-all mt-2"
         >
           GO TO SIGN IN
         </Link>
@@ -249,13 +249,13 @@ export default function RegisterPage() {
           {/* <Link href="/">
             <Image
               src="/assets/logo.png"
-              alt="The Phone Shop"
+              alt="SIENNA"
               width={160}
               height={24}
               className="h-6 w-auto mx-auto mb-6"
             />
           </Link> */}
-          <h1 className="font-bungee text-2xl text-[#1A2B5E] uppercase">Create Account</h1>
+          <h1 className="font-bungee text-2xl text-[#8C5E3C] uppercase">Create Account</h1>
           <p className="font-barlow text-sm text-gray-500 mt-1">
             Free to join — takes 30 seconds.
           </p>
@@ -275,7 +275,7 @@ export default function RegisterPage() {
 
         <p className="text-center font-barlow text-sm text-gray-500 mt-6">
           Already have an account?{' '}
-          <Link href="/account/login" className="font-bold text-[#1A2B5E] hover:underline">
+          <Link href="/account/login" className="font-bold text-[#8C5E3C] hover:underline">
             Sign in
           </Link>
         </p>

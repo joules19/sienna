@@ -4,24 +4,39 @@
   --font-bungee: var(--font-bungee);
   --font-bungee-inline: var(--font-bungee-inline);
   --font-barlow: var(--font-barlow);
+  --font-cormorant: var(--font-cormorant);
 
-  --color-brand: #FFC107;
-  --color-brand-hover: #E6AC00;
-  --color-brand-active: #CC9900;
-  --color-brand-light: #FFD54F;
-  --color-brand-pale: #FFF8E1;
+  /* SIENNA Brand Palette */
+  --color-brand: #8C5E3C;
+  --color-brand-hover: #7A4F30;
+  --color-brand-active: #693F22;
+  --color-brand-light: #C4A882;
+  --color-brand-pale: #F5EDE4;
 
-  --color-black: #0D0D0D;
-  --color-gray-900: #212121;
-  --color-gray-700: #424242;
-  --color-gray-600: #757575;
-  --color-gray-300: #E0E0E0;
-  --color-gray-100: #F5F5F5;
+  /* Accent palette */
+  --color-gold: #C9A96E;
+  --color-gold-light: #E8D9BC;
+  --color-cream: #FDF8F3;
+  --color-blush: #E8D5C4;
+  --color-camel: #C4A882;
 
-  --shadow-retro-sm: 2px 2px 0px #0D0D0D;
-  --shadow-retro-md: 4px 4px 0px #0D0D0D;
-  --shadow-retro-lg: 6px 6px 0px #0D0D0D;
-  --shadow-retro-xl: 8px 8px 0px #0D0D0D;
+  /* Neutral scale — warm tinted */
+  --color-black: #1C0F09;
+  --color-gray-900: #2C1A10;
+  --color-gray-800: #3D2B1F;
+  --color-gray-700: #5C4338;
+  --color-gray-600: #7A6055;
+  --color-gray-500: #9E8578;
+  --color-gray-400: #BEA99E;
+  --color-gray-300: #D8C9C1;
+  --color-gray-200: #EDE3DC;
+  --color-gray-100: #F6F0EB;
+
+  /* Retro shadows — espresso offset */
+  --shadow-retro-sm: 2px 2px 0px #1C0F09;
+  --shadow-retro-md: 4px 4px 0px #1C0F09;
+  --shadow-retro-lg: 6px 6px 0px #1C0F09;
+  --shadow-retro-xl: 8px 8px 0px #1C0F09;
 
   --radius-retro: 0px;
 }
@@ -30,16 +45,21 @@
   * {
     @apply border-black;
   }
-  
+
   html {
     scroll-behavior: smooth;
+    background-color: #FDF8F3;
   }
 
   body {
-    @apply antialiased;
+    @apply antialiased bg-cream text-black;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
+    @apply font-cormorant leading-tight;
+  }
+
+  h4, h5, h6 {
     @apply font-bungee leading-tight tracking-tight;
   }
 
@@ -49,10 +69,19 @@
 }
 
 @layer utilities {
+  .sienna-shadow-hover {
+    @apply translate-x-[2px] translate-y-[2px] shadow-retro-sm;
+  }
+
+  .sienna-shadow-active {
+    @apply translate-x-[4px] translate-y-[4px] shadow-none;
+  }
+
+  /* Legacy alias kept for any components not yet migrated */
   .tps-shadow-hover {
     @apply translate-x-[2px] translate-y-[2px] shadow-retro-sm;
   }
-  
+
   .tps-shadow-active {
     @apply translate-x-[4px] translate-y-[4px] shadow-none;
   }
@@ -66,11 +95,20 @@
   }
 
   @keyframes marquee {
-    0% { transform: translateX(0); }
+    0%   { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
 
   .animate-marquee {
-    animation: marquee 20s linear infinite;
+    animation: marquee 25s linear infinite;
+  }
+
+  .font-cormorant {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
+
+  .font-display {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-style: italic;
   }
 }
